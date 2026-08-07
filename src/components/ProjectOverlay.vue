@@ -110,7 +110,7 @@
         <button
           aria-label="Previous slide"
           class="nav-btn"
-          @click="prevProject"
+          @click="prevSlideOrProject"
         >
           <v-icon>mdi-chevron-left</v-icon>
         </button>
@@ -122,7 +122,7 @@
         <button
           aria-label="Next slide"
           class="nav-btn"
-          @click="nextProject"
+          @click="nextSlideOrProject"
         >
           <v-icon>mdi-chevron-right</v-icon>
         </button>
@@ -135,9 +135,10 @@
   import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
   const props = defineProps<{
-    projectId: number
     openOverlay: boolean
   }>()
+
+  const projectId = defineModel<number>('projectId', { required: true })
 
   const emit = defineEmits<{
     (e: 'closed'): void
@@ -159,7 +160,7 @@
   }
 
   const currentProject = computed<Project>(() => {
-    return projects.value[props.projectId] ?? projects.value[0]!
+    return projects.value[projectId.value] ?? projects.value[0]!
   })
 
   const currentSlide = computed(() => {
@@ -190,24 +191,34 @@
     current.value = index
   }
 
-  function nextProject () {
-    current.value = (current.value + 1) % currentProject.value.slides.length
+  function nextSlideOrProject () {
+    if (current.value < currentProject.value.slides.length - 1) {
+      current.value++
+    } else if (projectId.value < projects.value.length - 1) {
+      projectId.value++
+      current.value = 0
+    }
   }
 
-  function prevProject () {
-    current.value = (current.value - 1 + currentProject.value.slides.length) % currentProject.value.slides.length
+  function prevSlideOrProject () {
+    if (current.value > 0) {
+      current.value--
+    } else if (projectId.value > 0) {
+      projectId.value--
+      current.value = projects.value[projectId.value]!.slides.length - 1
+    }
   }
 
   function onKeydown (e: KeyboardEvent) {
     if (!props.openOverlay) return
     switch (e.key) {
       case 'ArrowRight': {
-        nextProject()
+        nextSlideOrProject()
 
         break
       }
       case 'ArrowLeft': {
-        prevProject()
+        prevSlideOrProject()
 
         break
       }
@@ -547,7 +558,7 @@
   height: 40px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: #000;
   color: white;
   cursor: pointer;
   display: flex;
@@ -558,7 +569,7 @@
 
 .nav-btn:hover,
 .nav-btn:focus-visible {
-  background: rgba(255, 255, 255, 0.25);
+  background: #333;
 }
 
 .counter {

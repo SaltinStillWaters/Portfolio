@@ -22,8 +22,8 @@
   </div>
 
   <ProjectOverlay
+    v-model:project-id="projectId"
     :open-overlay="openOverlay"
-    :project-id="projectId"
     @closed="openOverlay = false"
   />
 </template>
