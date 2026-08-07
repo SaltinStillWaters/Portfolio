@@ -119,8 +119,10 @@
   justify-content: space-between;
   align-items: flex-start;
   padding: 0 24px;
-  margin-top: 60px;
+  margin-top: 40px;
   gap: 24px;
+  position: relative;
+  z-index: 3;
 }
 
 .quote {
@@ -165,7 +167,7 @@
 /* IMAGE AREA */
 .image-wrapper {
   position: relative;
-  margin-top: auto;
+  margin-top: -120px;
   text-align: center;
 }
 
@@ -266,7 +268,7 @@
   }
 
   .image-wrapper {
-    margin-top: 24px;
+    margin-top: -40px;
   }
 
   .circle {
