@@ -9,15 +9,6 @@
     @keydown.esc="onClose"
   >
     <div :aria-label="currentProject.title" aria-modal="true" class="overlay-container" role="dialog">
-      <!-- CLOSE -->
-      <button
-        aria-label="Close project details"
-        class="close-btn"
-        @click="onClose"
-      >
-        <v-icon size="24">mdi-close</v-icon>
-      </button>
-
       <!-- PROJECT CARD -->
       <v-card class="project-card">
         <div class="media-container">
@@ -423,30 +414,10 @@
 /* CONTAINER */
 .overlay-container {
   position: relative;
-  width: 900px;
-  max-width: 90vw;
-  max-height: 90vh;
+  width: min(1400px, 92vw);
+  max-height: 95vh;
   display: flex;
   flex-direction: column;
-}
-
-/* CLOSE */
-.close-btn {
-  position: absolute;
-  top: -48px;
-  right: 0;
-  background: transparent;
-  border: none;
-  color: white;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
-}
-
-.close-btn:hover,
-.close-btn:focus-visible {
-  background-color: rgba(255, 255, 255, 0.15);
 }
 
 /* CARD */
@@ -457,12 +428,12 @@
   color: white;
   display: flex;
   flex-direction: column;
-  max-height: calc(90vh - 80px);
+  max-height: calc(95vh - 80px);
 }
 
 /* MEDIA */
 .media-container {
-  height: 420px;
+  height: min(520px, 55vh);
   width: 100%;
   background: #000;
   display: flex;
@@ -582,7 +553,7 @@
 /* TABLET */
 @media (max-width: 900px) {
   .media-container {
-    height: 320px;
+    height: min(360px, 42vh);
   }
 
   .project-title {
@@ -593,20 +564,15 @@
 /* MOBILE */
 @media (max-width: 640px) {
   .overlay-container {
-    max-width: 95vw;
+    width: 95vw;
   }
 
   .media-container {
-    height: 240px;
+    height: min(260px, 38vh);
   }
 
   .project-title {
     font-size: 20px;
-  }
-
-  .close-btn {
-    top: -40px;
-    right: -8px;
   }
 }
 </style>
