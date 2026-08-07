@@ -1,31 +1,31 @@
 <template>
+  <div class="page-content" :class="{ blurred: openOverlay }">
+    <section id="about">
+      <About />
+    </section>
 
-  <section id="about">
-    <About />
-  </section>
+    <section id="projects">
+      <Projects @select="projectClick" />
+    </section>
 
-  <section id="projects">
-    <Projects @select="projectClick" />
-  </section>
+    <section id="experience">
+      <Experience />
+    </section>
+
+    <section id="resume">
+      <Resume />
+    </section>
+
+    <section id="contact">
+      <Contact />
+    </section>
+  </div>
 
   <ProjectOverlay
     :open-overlay="openOverlay"
     :project-id="projectId"
     @closed="openOverlay = false"
   />
-
-  <section id="experience">
-    <Experience />
-  </section>
-
-  <section id="resume">
-    <Resume />
-  </section>
-
-  <section id="contact">
-    <Contact />
-  </section>
-
 </template>
 
 <script setup lang="ts">
@@ -39,3 +39,13 @@
     projectId.value = i
   }
 </script>
+
+<style scoped>
+.page-content {
+  transition: filter 0.35s ease;
+}
+
+.page-content.blurred {
+  filter: blur(20px);
+}
+</style>

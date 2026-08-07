@@ -2,8 +2,9 @@
   <v-overlay
     class="projects-overlay"
     :model-value="openOverlay"
+    :opacity="1"
     persistent
-    scrim="black"
+    scrim="rgba(0, 0, 0, 0.15)"
     @click:outside="onClose"
     @keydown.esc="onClose"
   >
