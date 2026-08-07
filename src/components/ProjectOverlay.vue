@@ -230,6 +230,26 @@
 
   const projects = ref<Project[]>([
     {
+      title: 'Paiflow',
+      tech: ['Rust', 'Next.JS', 'Soroban', 'Stellar Blockchain'],
+      github: '',
+      demo: '',
+      slides: [
+        {
+          type: 'image',
+          subtitle: 'Overview',
+          description: 'A blockchain-powered app that lets users create payment flows for transferring real money quickly and cheaply.',
+          src: '/PaiflowCover.png',
+        },
+        {
+          type: 'video',
+          subtitle: 'Demo / Main Features',
+          description: 'Won 1st runner-up at the Stellar PH Hackathon and qualified to compete globally at the APAC Stellar Hackathon.',
+          src: '/video/paiflow/PaiflowDemo.mp4',
+        },
+      ],
+    },
+    {
       title: 'Math Speech-to-Text Virtual Whiteboard',
       tech: ['Python', 'Tkinter', 'Transformers', 'SpaCy', 'Machine Learning'],
       github: '',

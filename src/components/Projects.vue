@@ -111,6 +111,7 @@
   const itemsPerPage = ref(1)
 
   const projects = [
+    { title: 'Paiflow', images: ['/PaiflowCover.png'] },
     { title: 'TalkBoard', images: ['/TalkboardPoster.png'] },
     { title: 'Flappy Bird', images: ['/Flappybird.webp'] },
     { title: 'Quiz Reviewer', images: ['/FACompiler.png'] },
