@@ -14,10 +14,12 @@ import 'vuetify/styles'
 export default createVuetify({
   theme: {
     defaultTheme: 'light',
+    // colors mirror src/assets/styles/fonts.css
     themes: {
       light: {
         colors: {
-          background: '#f5f5f5',
+          background: '#f6f5f1',
+          primary: '#e2552b',
         },
       },
     },

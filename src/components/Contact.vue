@@ -17,11 +17,11 @@
         <div class="contact-info">
           <a
             class="contact-item"
-            href="mailto:mychalpejana.mp@gmail.com"
+            href="mailto:mychalpejana.mp+dev@gmail.com"
             rel="noopener noreferrer"
           >
             <v-icon class="contact-icon">mdi-email</v-icon>
-            <span>mychalpejana.mp@gmail.com</span>
+            <span>mychalpejana.mp+dev@gmail.com</span>
           </a>
 
           <a
@@ -34,9 +34,9 @@
             <span>github.com/SaltinStillWaters</span>
           </a>
 
-          <a class="contact-item" href="tel:+639554813800">
+          <a class="contact-item" href="tel:+639763767664">
             <v-icon class="contact-icon">mdi-phone</v-icon>
-            <span>09554813800</span>
+            <span>09763767664</span>
           </a>
         </div>
 
@@ -193,7 +193,7 @@
   background: linear-gradient(
     180deg,
     #232323 0%,
-    #1a1a1a 100%
+    var(--ink) 100%
   );
   border-top-left-radius: 50px;
   border-top-right-radius: 50px;
@@ -213,12 +213,12 @@
 
 .subtitle {
   margin-top: 14px;
-  color: #9aa4b2;
+  color: var(--muted);
   font-size: 17px;
 }
 
 .accent {
-  color: #ff7a2f;
+  color: var(--primary);
 }
 
 /* LAYOUT */
@@ -261,7 +261,7 @@
 }
 
 .contact-icon {
-  color: #ff7a2f;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -290,19 +290,19 @@
 /* BUTTON */
 .send-btn {
   margin-top: 10px;
-  background: #ff7a2f;
+  background: var(--primary);
   color: white;
   font-weight: 700;
   letter-spacing: 0.6px;
   border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(255, 122, 47, 0.35);
+  box-shadow: 0 8px 25px rgba(226, 85, 43, 0.35);
   transition: all 0.25s ease;
 }
 
 .send-btn:hover:not(:disabled),
 .send-btn:focus-visible:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(255, 122, 47, 0.45);
+  box-shadow: 0 12px 30px rgba(226, 85, 43, 0.45);
 }
 
 /* MOBILE */

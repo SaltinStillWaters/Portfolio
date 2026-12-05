@@ -28,14 +28,14 @@
 
   const links = [
     { href: 'https://github.com/SaltinStillWaters', icon: 'mdi-github', label: 'GitHub' },
-    { href: 'mailto:mychalpejana.mp@gmail.com', icon: 'mdi-email', label: 'Email' },
+    { href: 'mailto:mychalpejana.mp+dev@gmail.com', icon: 'mdi-email', label: 'Email' },
   ]
 </script>
 
 <style scoped>
 .app-footer {
-  background: #1a1a1a;
-  color: #9aa4b2;
+  background: var(--ink);
+  color: var(--muted);
   padding: 32px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -67,14 +67,14 @@
 }
 
 .footer-link {
-  color: #9aa4b2;
+  color: var(--muted);
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-link:hover,
 .footer-link:focus-visible {
-  color: #ff7a2f;
+  color: var(--primary);
   transform: translateY(-2px);
 }
 

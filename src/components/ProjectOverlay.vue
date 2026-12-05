@@ -3,12 +3,17 @@
     class="projects-overlay"
     :model-value="openOverlay"
     :opacity="1"
-    persistent
     scrim="rgba(0, 0, 0, 0.15)"
-    @click:outside="onClose"
-    @keydown.esc="onClose"
+    transition="overlay-fade"
+    @update:model-value="v => { if (!v) onClose() }"
   >
-    <div :aria-label="currentProject.title" aria-modal="true" class="overlay-container" role="dialog">
+    <div
+      :aria-label="currentProject.title"
+      aria-modal="true"
+      class="overlay-container"
+      role="dialog"
+      @click="onContainerClick"
+    >
       <!-- PROJECT CARD -->
       <v-card class="project-card">
         <div class="media-container">
@@ -71,7 +76,7 @@
 
             <v-btn
               v-if="currentProject.demo"
-              color="#ff7a2f"
+              color="#e2552b"
               :href="currentProject.demo"
               rel="noopener noreferrer"
               target="_blank"
@@ -174,7 +179,14 @@
     document.body.style.overflow = ''
   })
 
-  function onClose () {
+  // Close when clicking empty space inside the container (e.g. beside the dots/arrows),
+// but not on the card itself or any control.
+function onContainerClick (e: MouseEvent) {
+  const t = e.target as HTMLElement
+  if (!t.closest('.project-card, button, a')) onClose()
+}
+
+function onClose () {
     emit('closed')
   }
 
@@ -233,8 +245,8 @@
   const projects = ref<Project[]>([
     {
       title: 'Paiflow',
-      tech: ['Rust', 'Next.JS', 'Soroban', 'Stellar Blockchain'],
-      github: '',
+      tech: ['Rust', 'Soroban', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Stellar Blockchain'],
+      github: 'https://github.com/artisam-paiflow/paiflow',
       demo: '',
       slides: [
         {
@@ -246,7 +258,7 @@
         {
           type: 'video',
           subtitle: 'Demo / Main Features',
-          description: 'Won 1st runner-up at the Stellar PH Hackathon and qualified to compete globally at the APAC Stellar Hackathon.',
+          description: 'Won 1st runner-up at the Stellar PH Hackathon and represented the Philippines at the APAC Stellar Hackathon finals, placing Top 10.',
           src: '/video/paiflow/PaiflowDemo.mp4',
         },
       ],
@@ -254,7 +266,7 @@
     {
       title: 'Math Speech-to-Text Virtual Whiteboard',
       tech: ['Python', 'Tkinter', 'Transformers', 'SpaCy', 'Machine Learning'],
-      github: '',
+      github: 'https://github.com/SaltinStillWaters/TalkBoard',
       demo: '',
       slides: [
         {
@@ -284,9 +296,35 @@
       ],
     },
     {
+      title: 'Grocery POS & Inventory System',
+      tech: ['NestJS', 'MongoDB', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'Docker'],
+      github: 'https://github.com/Valorthon/grocery-pos',
+      demo: '',
+      slides: [
+        {
+          type: 'image',
+          subtitle: 'Overview',
+          description: 'A point-of-sale and inventory system for grocery stores covering sales, inventory, restocking, staff roles, and shifts. I lead development and built the majority of the system with a 3-person team. Now in final testing and launching soon.',
+          src: '/POS.avif',
+        },
+        {
+          type: 'video',
+          subtitle: 'User Management',
+          description: 'Role-based staff accounts secured with argon2 password hashing, JWT authentication, and rate limiting.',
+          src: '/POS-user.mp4',
+        },
+        {
+          type: 'video',
+          subtitle: 'Local-Network First',
+          description: 'Runs entirely on the store\'s local network for a minimal attack surface, on hardware owners already have. Store owners can manage admin features from their phones.',
+          src: '/POS-inventory.mp4',
+        },
+      ],
+    },
+    {
       title: 'Flappy Bird (No Game Engine)',
-      tech: ['C', 'OpenGL', 'GLUT'],
-      github: '',
+      tech: ['C++', 'OpenGL', 'GLUT'],
+      github: 'https://github.com/SaltinStillWaters/FlappyBird',
       demo: '',
       slides: [
         {
@@ -312,7 +350,7 @@
     {
       title: 'Quiz Reviewer Aggregator for Canvas LMS',
       tech: ['JavaScript/TypeScript', 'Canvas LMS API', 'Google Sheets API'],
-      github: '',
+      github: 'https://github.com/SaltinStillWaters/FACompiler-user',
       demo: '',
       slides: [
         {
@@ -338,7 +376,7 @@
     {
       title: 'Chess',
       tech: ['Java', 'Java Swing', 'MVC'],
-      github: '',
+      github: 'https://github.com/SaltinStillWaters/Chess',
       demo: '',
       slides: [
         {
@@ -358,46 +396,6 @@
           subtitle: 'Interface & Player Experience',
           description: 'To simulate a real over-the-board experience, the board rotates after each player’s turn so both players can view the game from their perspective. The interface is built using Java Swing components, enabling real-time interaction and smooth visual updates.',
           src: '/video/chess/chess-2.mp4',
-        },
-      ],
-    },
-    {
-      title: 'POS (Front-end still in progress)',
-      tech: ['NestJS', 'MongoDB', 'ReactJS'],
-      github: '',
-      demo: '',
-      slides: [
-        {
-          type: 'image',
-          subtitle: 'Overview',
-          description: 'A POS system that supports the management of: Users, Inventory, Restocking, and Selling. The API is already finished, however the front-end is still in progress. As of now, the whole system is being remade with the help of 3 other developers.',
-          src: '/POS.avif',
-        },
-        {
-          type: 'video',
-          subtitle: 'User Management',
-          description: 'Supports multiple users with different roles. Also allows editing current user info.',
-          src: '/POS-user.mp4',
-        },
-        {
-          type: 'video',
-          subtitle: 'Inventory Management',
-          description: 'Allows editing of current inventory details. Front-end does not yet support adding new items to the inventory.',
-          src: '/POS-inventory.mp4',
-        },
-      ],
-    },
-    {
-      title: 'Enrollment System API (Still in progress)',
-      tech: ['NestJS', 'MongoDB', 'Docker'],
-      github: '',
-      demo: '',
-      slides: [
-        {
-          type: 'image',
-          subtitle: 'Overview',
-          description: 'A school enrollment system API that includes the following modules: Authentication, Enrollment, Registration, and Management. Currently put on hold due to internship.',
-          src: '/enroll.png',
         },
       ],
     },
@@ -459,7 +457,7 @@
 .slide-subtitle {
   font-size: 16px;
   font-weight: 600;
-  color: #ff7a2f;
+  color: var(--primary);
   margin-bottom: 8px;
   letter-spacing: 0.5px;
 }
@@ -506,7 +504,7 @@
 .slide-dot.active {
   width: 24px;
   border-radius: 12px;
-  background: #ff7a2f;
+  background: var(--primary);
 }
 
 .slide-dot:hover,
@@ -574,5 +572,18 @@
   .project-title {
     font-size: 20px;
   }
+}
+</style>
+
+<style>
+/* Fast plain fade for the project overlay (no scale/bounce) */
+.overlay-fade-enter-active,
+.overlay-fade-leave-active {
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.overlay-fade-enter-from,
+.overlay-fade-leave-to {
+  opacity: 0;
 }
 </style>

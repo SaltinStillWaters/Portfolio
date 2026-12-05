@@ -1,293 +1,170 @@
 <template>
-  <v-container class="hero-container" fluid>
-    <div class="hero-inner">
-      <!-- HELLO BADGE -->
-      <div class="hello-badge">Hello!</div>
+  <div class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Software Developer · Manila, PH</p>
 
-      <!-- TITLE -->
-      <div class="text-center hero-text">
-        <h1 class="hero-title">
-          I'm <span class="accent">Mychal</span>,
-          <br>
-          Software Developer
-        </h1>
+      <h1 class="hero-title">
+        Hi, I'm Mychal.<br>
+        I build <span class="accent">full-stack</span> and <span class="accent">Web3</span> products end to end.
+      </h1>
+
+      <p class="hero-lead">
+        Cum Laude Computer Science graduate (top 4% of 835). Lead developer of
+        Paiflow, a Stellar payments platform awarded a ₱300,000 Stellar Community
+        Fund grant, and 3-time hackathon winner.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" download href="/Resume.pdf" target="_blank">
+          Download resume <span aria-hidden="true">↓</span>
+        </a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
       </div>
 
-      <!-- INFO ROW -->
-      <div class="info-row">
-        <div class="quote">
-          <div aria-hidden="true" class="quote-icon">“</div>
-
-          <p>
-            Computer Science Cum Laude graduate passionate about bridging traditional web technologies with blockchain innovation.
-          </p>
+      <dl class="stats">
+        <div>
+          <dt>₱300K</dt>
+          <dd>Stellar Community Fund grant</dd>
         </div>
-
-        <div class="stat">
-          <span class="stat-number">2</span>
-          <h2>Internships</h2>
-          <p>Completed</p>
+        <div>
+          <dt>3×</dt>
+          <dd>Hackathon winner</dd>
         </div>
-      </div>
-
-      <!-- IMAGE AREA -->
-      <div class="image-wrapper">
-        <div aria-hidden="true" class="circle" />
-
-        <v-img
-          alt="Portrait of Mychal Andres Pejana"
-          class="hero-image"
-          eager
-          src="@/assets/images/portrait-cropped.png"
-          width="380"
-        />
-
-        <!-- GLASS BUTTON WRAPPER -->
-        <div class="buttons-wrapper">
-          <v-btn
-            class="btn-primary"
-            download
-            href="/Resume.pdf"
-            size="large"
-            target="_blank"
-          >
-            Resume <span aria-hidden="true" class="arrow">↗</span>
-          </v-btn>
-
-          <v-btn class="btn-secondary" href="#contact" size="large">
-            Hire me
-          </v-btn>
+        <div>
+          <dt>Top 4%</dt>
+          <dd>Cum Laude, BS Computer Science</dd>
         </div>
-      </div>
+      </dl>
     </div>
-  </v-container>
+
+    <div class="hero-photo">
+      <div aria-hidden="true" class="photo-bg" />
+      <img
+        alt="Portrait of Mychal Andres Pejana"
+        class="portrait"
+        src="@/assets/images/portrait.webp"
+      >
+    </div>
+  </div>
 </template>
 
-<script setup lang="ts">
-//
-</script>
-
 <style scoped>
-.hero-container {
-  min-height: 90vh;
-  background: #f5f5f5;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  padding-top: 24px;
-  padding-bottom: 0;
-}
-
-.hero-inner {
-  width: 100%;
-  max-width: 1200px;
-  display: flex;
-  flex-direction: column;
+.hero {
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
   align-items: center;
-  position: relative;
-}
-
-/* HELLO BADGE */
-.hello-badge {
-  display: inline-block;
-  margin-top: 40px;
-  padding: 6px 18px;
-  border: 1px solid #000;
-  border-radius: 20px;
-  font-weight: 500;
-}
-
-/* TITLE */
-.hero-text {
-  margin-top: 40px;
+  gap: 48px;
+  padding-top: calc(var(--header-height) + 48px);
+  padding-bottom: 64px;
 }
 
 .hero-title {
-  font-size: clamp(40px, 8vw, 72px);
+  font-size: clamp(36px, 5.6vw, 62px);
   font-weight: 800;
-  line-height: 1.1;
-}
-
-.accent {
-  color: #ff7a2f;
-}
-
-/* INFO ROW */
-.info-row {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 0 24px;
-  margin-top: 40px;
-  gap: 24px;
-  position: relative;
-  z-index: 3;
-}
-
-.quote {
-  max-width: 240px;
-}
-
-.quote-icon {
-  font-size: 50px;
-  opacity: 0.4;
-  line-height: 1;
-}
-
-.quote p {
-  font-size: 14px;
-  color: #444;
-  margin-top: -12px;
-}
-
-.stat {
-  text-align: center;
-}
-
-.stat-number {
-  display: block;
-  font-size: 48px;
-  font-weight: 800;
-  color: #ff7a2f;
-  line-height: 1;
-}
-
-.stat h2 {
-  font-size: 22px;
-  font-weight: 600;
-  margin: 4px 0 0;
-}
-
-.stat p {
+  line-height: 1.06;
   margin: 0;
-  color: #666;
 }
 
-/* IMAGE AREA */
-.image-wrapper {
-  position: relative;
-  margin-top: -120px;
-  text-align: center;
+.accent { color: var(--primary); }
+
+.hero-lead {
+  margin-top: 24px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 560px;
 }
 
-/* ORANGE CIRCLE */
-.circle {
-  position: absolute;
-  width: min(600px, 90vw);
-  height: 300px;
-  background: #f5a261;
-  border-radius: 300px 300px 0 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-}
-
-/* IMAGE */
-.hero-image {
-  position: relative;
-  z-index: 2;
-  width: min(380px, 80vw);
-}
-
-/* BUTTON WRAPPER (GLASS) */
-.buttons-wrapper {
-  position: absolute;
-  bottom: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-
+.hero-actions {
   display: flex;
-  gap: 16px;
-  padding: 8px;
-  border-radius: 999px;
-
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
 }
 
-/* PRIMARY BUTTON */
-.btn-primary {
-  background: #ff7a2f !important;
-  color: white !important;
-  padding: 12px 36px;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
   border-radius: 999px;
-  text-transform: none;
   font-weight: 600;
-  box-shadow: none;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
-/* SECONDARY BUTTON */
-.btn-secondary {
-  background: transparent !important;
-  color: #444 !important;
-  padding: 12px 36px;
-  border-radius: 999px;
-  text-transform: none;
-  font-weight: 500;
-  box-shadow: none;
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--primary); }
+
+.btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: #fff; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
 }
 
-/* Arrow spacing */
-.arrow {
-  margin-left: 6px;
+.stats dt {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
 }
 
-/* TABLET */
+.stats dd {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hero-photo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  max-width: 440px;
+  justify-self: end;
+  width: 100%;
+}
+
+.photo-bg {
+  position: absolute;
+  inset: 12% 0 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .35), transparent 50%),
+    var(--primary);
+}
+
+.portrait {
+  position: relative;
+  width: 92%;
+  display: block;
+  border-radius: 0 0 28px 28px;
+}
+
 @media (max-width: 900px) {
-  .info-row {
-    padding: 0 40px;
-    margin-top: 40px;
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 32px);
+  }
+
+  .hero-photo {
+    justify-self: center;
+    max-width: 340px;
+    grid-row: 1;
   }
 }
 
-/* MOBILE */
-@media (max-width: 640px) {
-  .hero-container {
-    min-height: auto;
-    padding-bottom: 40px;
-  }
-
-  .info-row {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-top: 32px;
-    gap: 32px;
-  }
-
-  .quote {
-    max-width: 280px;
-  }
-
-  .quote-icon {
-    font-size: 40px;
-  }
-
-  .image-wrapper {
-    margin-top: -40px;
-  }
-
-  .circle {
-    height: 200px;
-  }
-
-  .buttons-wrapper {
-    position: relative;
-    bottom: auto;
-    margin-top: -40px;
-    margin-bottom: 20px;
-    flex-direction: column;
-    width: min(280px, 80vw);
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    width: 100%;
-    justify-content: center;
-  }
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr; gap: 16px; }
 }
 </style>

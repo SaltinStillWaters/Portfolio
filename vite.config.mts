@@ -1,6 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
 import Vue from '@vitejs/plugin-vue'
-import Fonts from 'unplugin-fonts/vite'
 // Plugins
 import Components from 'unplugin-vue-components/vite'
 import VueRouter from 'unplugin-vue-router/vite'
@@ -26,17 +25,6 @@ export default defineConfig({
     }),
     Components({
       dts: 'src/components.d.ts',
-    }),
-    Fonts({
-      fontsource: {
-        families: [
-          {
-            name: 'Roboto',
-            weights: [100, 300, 400, 500, 700, 900],
-            styles: ['normal', 'italic'],
-          },
-        ],
-      },
     }),
   ],
   optimizeDeps: {
@@ -65,5 +53,9 @@ export default defineConfig({
   },
   server: {
     port: 3000,
+  },
+  preview: {
+    host: true,
+    allowedHosts: true,
   },
 })

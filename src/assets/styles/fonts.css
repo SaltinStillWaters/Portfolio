@@ -1,28 +1,75 @@
-/* fonts.css */
+/* Global design tokens + base styles */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --primary: #ff7a2f;
-  --primary-dark: #e86a22;
-  --text: #1a1a1a;
-  --text-muted: #7b8794;
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #15171c;
+  --ink-2: #3b4049;
+  --muted: #6b7280;
+  --line: #e3e0d8;
+  --primary: #e2552b;
+  --primary-dark: #c4441e;
+  --primary-soft: #fbe9e2;
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --radius: 18px;
   --header-height: 70px;
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
-body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text);
+body,
+.v-application {
+  font-family: var(--font) !important;
+  color: var(--ink);
+  background: var(--bg) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.v-application h1, .v-application h2, .v-application h3, .v-application h4,
+.v-btn, .v-chip, .v-field, .v-label {
+  font-family: var(--font) !important;
+  letter-spacing: normal;
+}
+
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+/* Shared section heading */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.section-lead {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 560px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 :focus-visible {
@@ -30,19 +77,11 @@ body {
   outline-offset: 2px;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-}
+img { max-width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

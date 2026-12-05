@@ -74,12 +74,12 @@
 
 .subtitle {
   margin-top: 12px;
-  color: #7b8794;
+  color: var(--muted);
   font-size: 16px;
 }
 
 .accent {
-  color: #ff7a2f;
+  color: var(--primary);
 }
 
 /* CONTAINER */
@@ -116,7 +116,7 @@
 }
 
 .download-btn {
-  background: #ff7a2f;
+  background: var(--primary);
   color: white;
   font-weight: 600;
   padding: 12px 28px;
@@ -128,7 +128,7 @@
   font-weight: 600;
   padding: 12px 28px;
   border-radius: 8px;
-  border-color: #ff7a2f;
+  border-color: var(--primary);
 }
 
 /* MOBILE */

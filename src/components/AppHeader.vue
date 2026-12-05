@@ -1,237 +1,151 @@
 <template>
   <header
     ref="headerRef"
-    class="floating-appbar"
-    :class="{ 'is-scrolled': isScrolled, 'is-expanded': isExpanded, 'is-loaded': isLoaded }"
+    class="appbar"
+    :class="{ 'is-scrolled': isScrolled, 'is-hidden': isHidden, 'is-loaded': isLoaded, 'is-open': mobileOpen }"
   >
     <nav aria-label="Main navigation" class="nav-inner">
-      <!-- LEFT NAV (desktop) -->
-      <div class="desktop-nav left-nav">
-        <button
-          v-for="item in leftItems"
-          :key="item.id"
-          :aria-current="activeId === item.id ? 'page' : undefined"
-          class="nav-btn"
-          :class="{ active: activeId === item.id }"
-          :data-nav-id="item.id"
-          @click="scrollTo(item.id)"
-        >
-          {{ item.label }}
-        </button>
-      </div>
-
-      <!-- CENTER LOGO -->
-      <a class="logo" href="#about" @click.prevent="scrollTo('about')">
-        <v-avatar aria-hidden="true" color="#FD853A" size="32">
-          <span class="text-white font-weight-bold">MP</span>
-        </v-avatar>
-
-        <span class="logo-text pl-2">Mychal</span>
+      <a class="logo" href="#about" @click.prevent="go('about')">
+        <span aria-hidden="true" class="logo-mark">MP</span>
+        <span class="logo-text">Mychal</span>
       </a>
 
-      <!-- RIGHT NAV (desktop) -->
-      <div class="desktop-nav right-nav">
+      <div
+        ref="linksRef"
+        class="links"
+        @mouseleave="hoverStyle = { ...hoverStyle, opacity: '0' }"
+      >
+        <span aria-hidden="true" class="pill hover-pill" :style="hoverStyle" />
+        <span aria-hidden="true" class="pill active-pill" :style="activeStyle" />
         <button
-          v-for="item in rightItems"
+          v-for="item in items"
           :key="item.id"
           :aria-current="activeId === item.id ? 'page' : undefined"
           class="nav-btn"
           :class="{ active: activeId === item.id }"
           :data-nav-id="item.id"
-          @click="scrollTo(item.id)"
+          @click="go(item.id)"
+          @focus="onHover"
+          @mouseenter="onHover"
         >
           {{ item.label }}
         </button>
-
-        <v-btn
-          class="hire-btn"
-          href="#contact"
-          size="small"
-          @click.prevent="scrollTo('contact')"
-        >
-          Hire me
-        </v-btn>
       </div>
 
-      <!-- MOBILE MENU BUTTON -->
+      <a class="hire-btn" href="#contact" @click.prevent="go('contact')">Hire me</a>
+
       <button
         aria-controls="mobile-nav"
         :aria-expanded="mobileOpen"
         aria-label="Toggle navigation menu"
-        class="mobile-menu-btn"
+        class="burger"
         @click="mobileOpen = !mobileOpen"
       >
-        <v-icon color="#1a1a1a" size="28">
-          {{ mobileOpen ? 'mdi-close' : 'mdi-menu' }}
-        </v-icon>
+        <span /><span />
       </button>
 
-      <!-- SLIDING ACTIVE INDICATOR -->
-      <span
-        aria-hidden="true"
-        class="active-indicator"
-        :style="indicatorStyle"
-      />
+      <span aria-hidden="true" class="progress" :style="{ transform: `scaleX(${progress})` }" />
     </nav>
 
-    <!-- MOBILE DRAWER -->
-    <transition name="slide">
-      <div
-        v-show="mobileOpen"
-        id="mobile-nav"
-        ref="mobileDrawerRef"
-        class="mobile-drawer"
-      >
+    <transition name="sheet">
+      <div v-show="mobileOpen" id="mobile-nav" class="sheet">
         <button
-          v-for="item in allItems"
+          v-for="(item, i) in items"
           :key="item.id"
-          :aria-current="activeId === item.id ? 'page' : undefined"
-          class="mobile-nav-btn"
+          class="sheet-btn"
           :class="{ active: activeId === item.id }"
-          @click="onMobileClick(item.id)"
+          :style="{ transitionDelay: mobileOpen ? `${60 + i * 40}ms` : '0ms' }"
+          @click="go(item.id)"
         >
           {{ item.label }}
         </button>
-
-        <v-btn
-          block
-          class="mobile-hire-btn"
-          href="#contact"
-          size="large"
-          @click.prevent="onMobileHireClick"
-        >
-          Hire me
-        </v-btn>
+        <a class="hire-btn sheet-hire" href="#contact" @click.prevent="go('contact')">Hire me</a>
       </div>
     </transition>
   </header>
 </template>
 
 <script setup lang="ts">
-  import {
-    nextTick,
-    onMounted,
-    onUnmounted,
-    ref,
-    watch,
-  } from 'vue'
+  import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
   import { useScrollSpy } from '@/composables/useScrollSpy'
 
-  const leftItems = [
+  const items = [
+    { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
-  ]
-
-  const rightItems = [
     { id: 'resume', label: 'Resume' },
   ]
 
-  const allItems = [
-    { id: 'about', label: 'About' },
-    ...leftItems,
-    ...rightItems,
-  ]
-
-  const { activeId, scrollTo } = useScrollSpy(allItems.map(i => i.id), 96)
+  const { activeId, scrollTo } = useScrollSpy(items.map(i => i.id), 96)
 
   const headerRef = ref<HTMLElement | null>(null)
-  const mobileDrawerRef = ref<HTMLElement | null>(null)
+  const linksRef = ref<HTMLElement | null>(null)
   const mobileOpen = ref(false)
   const isScrolled = ref(false)
-  const isExpanded = ref(false)
+  const isHidden = ref(false)
   const isLoaded = ref(false)
+  const progress = ref(0)
 
-  const indicatorStyle = ref<{
-    left: string
-    width: string
-    opacity?: string
-  }>({
-    left: '0px',
-    width: '0px',
-    opacity: '0',
-  })
+  type PillStyle = { transform: string, width: string, opacity: string }
+  const hidden: PillStyle = { transform: 'translateX(0)', width: '0px', opacity: '0' }
+  const activeStyle = ref<PillStyle>({ ...hidden })
+  const hoverStyle = ref<PillStyle>({ ...hidden })
 
-  function onMobileClick (id: string) {
+  function pillFor (el: HTMLElement | null): PillStyle {
+    if (!el) return { ...hidden }
+    return { transform: `translateX(${el.offsetLeft}px)`, width: `${el.offsetWidth}px`, opacity: '1' }
+  }
+
+  function updateActive () {
+    const el = linksRef.value?.querySelector<HTMLElement>(`[data-nav-id="${activeId.value}"]`) ?? null
+    activeStyle.value = pillFor(el)
+  }
+
+  function onHover (e: Event) {
+    hoverStyle.value = pillFor(e.currentTarget as HTMLElement)
+  }
+
+  function go (id: string) {
     mobileOpen.value = false
     scrollTo(id)
   }
 
-  function onMobileHireClick () {
-    mobileOpen.value = false
-    scrollTo('contact')
-  }
-
-  function closeMobile () {
-    mobileOpen.value = false
-  }
-
-  function expand () {
-    isExpanded.value = true
-  }
-
-  function collapse () {
-    isExpanded.value = false
-  }
-
+  let lastY = 0
+  let ticking = false
   function onScroll () {
-    isScrolled.value = window.scrollY > 20
-  }
-
-  function updateIndicator () {
-    if (!headerRef.value) return
-
-    const activeBtn = headerRef.value.querySelector(
-      `.nav-btn[data-nav-id="${CSS.escape(activeId.value)}"]`,
-    ) as HTMLElement | null
-
-    if (!activeBtn) {
-      indicatorStyle.value = {
-        left: '0px',
-        width: '0px',
-        opacity: '0',
+    if (ticking) return
+    ticking = true
+    requestAnimationFrame(() => {
+      const y = window.scrollY
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      isScrolled.value = y > 20
+      progress.value = max > 0 ? Math.min(1, y / max) : 0
+      // hide when scrolling down past the hero; show on any upward scroll
+      if (!mobileOpen.value && !pointerNearTop && Math.abs(y - lastY) > 6) {
+        isHidden.value = y > lastY && y > 300
       }
-      return
-    }
-
-    const navRect = headerRef.value.querySelector('.nav-inner')!.getBoundingClientRect()
-    const btnRect = activeBtn.getBoundingClientRect()
-
-    indicatorStyle.value = {
-      left: `${btnRect.left - navRect.left}px`,
-      width: `${btnRect.width}px`,
-    }
+      lastY = y
+      ticking = false
+    })
   }
 
-  function onKeydown (event: KeyboardEvent) {
-    if (event.key === 'Escape' && mobileOpen.value) {
-      closeMobile()
-    }
+  // Reveal the bar when the pointer nears the top edge; keep it while hovered
+  let pointerNearTop = false
+  function onMouseMove (e: MouseEvent) {
+    pointerNearTop = e.clientY < 90
+    if (pointerNearTop) isHidden.value = false
   }
 
-  function onDocumentClick (event: MouseEvent) {
-    if (!mobileOpen.value) return
+  function onKeydown (e: KeyboardEvent) {
+    if (e.key === 'Escape') mobileOpen.value = false
+  }
 
-    const target = event.target as Node
-    const menuBtn = headerRef.value?.querySelector('.mobile-menu-btn')
-
-    if (
-      mobileDrawerRef.value
-      && !mobileDrawerRef.value.contains(target)
-      && menuBtn
-      && !menuBtn.contains(target)
-    ) {
-      closeMobile()
-    }
+  function onDocumentClick (e: MouseEvent) {
+    if (mobileOpen.value && !headerRef.value?.contains(e.target as Node)) mobileOpen.value = false
   }
 
   function onResize () {
-    nextTick(updateIndicator)
-  }
-
-  function onTransitionEnd (event: TransitionEvent) {
-    if (['max-width', 'padding'].includes(event.propertyName)) {
-      nextTick(updateIndicator)
-    }
+    nextTick(updateActive)
   }
 
   onMounted(() => {
@@ -239,16 +153,14 @@
     window.addEventListener('keydown', onKeydown)
     window.addEventListener('click', onDocumentClick)
     window.addEventListener('resize', onResize)
-    headerRef.value?.addEventListener('transitionend', onTransitionEnd)
-    headerRef.value?.addEventListener('mouseenter', expand)
-    headerRef.value?.addEventListener('mouseleave', collapse)
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
     onScroll()
-
-    // Trigger entrance animation and initial indicator placement
     requestAnimationFrame(() => {
       isLoaded.value = true
-      nextTick(updateIndicator)
+      nextTick(updateActive)
     })
+    // fonts can shift link widths after load
+    document.fonts?.ready.then(updateActive)
   })
 
   onUnmounted(() => {
@@ -256,341 +168,243 @@
     window.removeEventListener('keydown', onKeydown)
     window.removeEventListener('click', onDocumentClick)
     window.removeEventListener('resize', onResize)
-    headerRef.value?.removeEventListener('transitionend', onTransitionEnd)
-    headerRef.value?.removeEventListener('mouseenter', expand)
-    headerRef.value?.removeEventListener('mouseleave', collapse)
+    window.removeEventListener('mousemove', onMouseMove)
+    document.body.style.overflow = ''
   })
 
-  watch(activeId, () => nextTick(updateIndicator))
-  watch(mobileOpen, isOpen => {
-    document.body.style.overflow = isOpen ? 'hidden' : ''
+  watch(activeId, () => nextTick(updateActive))
+  watch(mobileOpen, open => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    if (open) isHidden.value = false
   })
 </script>
 
 <style scoped>
-.floating-appbar {
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  margin: 16px auto;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 50px;
-  height: var(--header-height);
+.appbar {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   position: sticky;
   top: 16px;
   z-index: 100;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
-  transform: translateY(-120%);
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 16px auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
   opacity: 0;
+  transform: translateY(-140%);
+  transition: transform 0.5s var(--ease), opacity 0.5s ease,
+    background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+  will-change: transform;
 }
 
-.floating-appbar.is-loaded {
-  transform: translateY(0);
-  opacity: 1;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.6s ease,
-    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
+.appbar.is-loaded { opacity: 1; transform: translateY(0); }
+
+.appbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-.floating-appbar.is-scrolled {
-  max-width: 180px;
-  height: 50px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-}
-
-.floating-appbar.is-scrolled:not(.is-expanded) {
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.floating-appbar.is-scrolled.is-expanded {
-  max-width: fit-content;
-  height: var(--header-height);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
-}
-
-@media (max-width: 768px) {
-  .floating-appbar {
-    width: calc(100% - 32px);
-  }
-
-  .floating-appbar.is-scrolled {
-    max-width: 1100px;
-    height: 56px;
-  }
-}
+.appbar.is-loaded.is-hidden { transform: translateY(calc(-100% - 24px)); }
 
 .nav-inner {
-  height: 100%;
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0 12px;
-  position: relative;
-  transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 8px;
+  height: 60px;
+  padding: 0 8px 0 10px;
+  transition: height 0.35s var(--ease), padding 0.35s var(--ease);
 }
 
-@media (min-width: 769px) {
-  .left-nav {
-    margin-right: 16px;
-  }
+.appbar.is-scrolled .nav-inner { height: 52px; padding: 0 6px 0 8px; }
 
-  .right-nav {
-    margin-left: 16px;
-  }
-
-  .floating-appbar.is-scrolled .left-nav {
-    margin-right: 0;
-  }
-
-  .floating-appbar.is-scrolled .right-nav {
-    margin-left: 0;
-  }
-}
-
+/* logo */
 .logo {
   display: flex;
   align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+  color: var(--ink);
   text-decoration: none;
-  color: #1a1a1a;
 }
 
-.logo-text {
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.8rem;
   font-weight: 700;
-  font-size: 1.1rem;
+  transition: transform 0.35s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease);
 }
 
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  overflow: hidden;
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s ease,
-    transform 0.35s ease;
-  flex: 1 1 0;
-  justify-content: center;
-}
+.logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+.appbar.is-scrolled .logo-mark { width: 30px; height: 30px; }
 
-.desktop-nav.left-nav {
-  justify-content: flex-end;
-}
+.logo-text { font-weight: 700; font-size: 1.05rem; }
 
-.desktop-nav.right-nav {
-  justify-content: flex-start;
-}
+/* links + gliding pills */
+.links { position: relative; display: flex; align-items: center; }
 
-.floating-appbar:not(.is-scrolled) .desktop-nav {
-  opacity: 1;
-  transform: translateY(0);
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s ease,
-    transform 0.35s ease;
-}
-
-.floating-appbar.is-scrolled .desktop-nav {
-  max-width: 0;
-  opacity: 0;
-  transform: translateY(6px);
+.pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 999px;
   pointer-events: none;
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  transition: transform 0.4s var(--ease), width 0.4s var(--ease), opacity 0.25s ease;
 }
 
-.floating-appbar.is-scrolled.is-expanded .desktop-nav {
-  max-width: 100%;
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s ease,
-    transform 0.35s ease;
-}
+.hover-pill { background: rgba(0, 0, 0, 0.05); }
+.active-pill { background: rgba(226, 85, 43, 0.14); }
 
 .nav-btn {
   position: relative;
-  z-index: 2;
-  text-transform: none;
-  font-weight: 500;
-  color: #444;
-  background: transparent;
+  z-index: 1;
+  height: 40px;
+  padding: 0 16px;
   border: none;
-  border-radius: 30px;
-  min-height: 44px;
-  padding: 0 20px;
+  background: transparent;
+  color: #5a5d66;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 0.25s ease;
-  white-space: nowrap;
 }
 
-.nav-btn:hover,
-.nav-btn:focus-visible {
-  color: #1a1a1a;
-}
+.nav-btn:hover, .nav-btn:focus-visible, .nav-btn.active { color: var(--ink); }
+.nav-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 999px; }
 
-.nav-btn.active {
-  color: #1a1a1a;
-}
-
-.active-indicator {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 36px;
-  background: rgba(255, 122, 47, 0.18);
-  border-radius: 30px;
-  z-index: 1;
-  pointer-events: none;
-  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
-}
-
-.floating-appbar.is-scrolled .active-indicator {
-  opacity: 0;
-}
-
-@media (min-width: 769px) {
-  .floating-appbar.is-scrolled .nav-inner {
-    justify-content: center;
-    padding: 0 16px;
-  }
-
-  .floating-appbar.is-scrolled.is-expanded .nav-inner {
-    padding: 0 12px;
-  }
-}
-
+/* CTA */
 .hire-btn {
-  margin-left: 8px;
-  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-left: 6px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
   font-weight: 600;
-  color: white !important;
-  background: #ff7a2f !important;
-  border-radius: 30px !important;
-  padding: 0 22px !important;
-  letter-spacing: 0;
-  box-shadow: 0 4px 14px rgba(255, 122, 47, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+  text-decoration: none;
   white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(226, 85, 43, 0.3);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .hire-btn:hover {
-  background: #e86a22 !important;
+  background: var(--primary-dark);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(255, 122, 47, 0.45);
+  box-shadow: 0 8px 20px rgba(226, 85, 43, 0.4);
 }
 
-.mobile-menu-btn {
-  display: none;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
-}
+.hire-btn:active { transform: translateY(0) scale(0.97); }
 
-.mobile-menu-btn:hover,
-.mobile-menu-btn:focus-visible {
-  background-color: rgba(0, 0, 0, 0.06);
-}
-
-.mobile-drawer {
-  display: none;
+/* scroll progress */
+.progress {
   position: absolute;
-  top: calc(100% + 12px);
-  left: 12px;
-  right: 12px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 24px;
-  padding: 16px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-  flex-direction: column;
-  gap: 4px;
+  left: 22px;
+  right: 22px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.mobile-nav-btn {
-  text-align: left;
-  text-transform: none;
-  font-weight: 500;
-  font-size: 1rem;
-  color: #444;
+.appbar.is-scrolled .progress { opacity: 0.9; }
+
+/* burger (mobile) */
+.burger {
+  display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: none;
+  border-radius: 50%;
   background: transparent;
+  cursor: pointer;
+}
+
+.burger span {
+  position: absolute;
+  left: 11px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.35s var(--ease);
+}
+
+.burger span:first-child { transform: translateY(-4px); }
+.burger span:last-child { transform: translateY(4px); }
+.appbar.is-open .burger span:first-child { transform: rotate(45deg); }
+.appbar.is-open .burger span:last-child { transform: rotate(-45deg); }
+
+/* mobile sheet */
+.sheet {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  transform-origin: top center;
+}
+
+.sheet-btn {
+  padding: 14px 16px;
   border: none;
   border-radius: 14px;
-  padding: 14px 18px;
+  background: transparent;
+  color: #5a5d66;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
   cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease), background-color 0.2s ease, color 0.2s ease;
 }
 
-.mobile-nav-btn:hover,
-.mobile-nav-btn:focus-visible,
-.mobile-nav-btn.active {
-  color: #1a1a1a;
-  background-color: rgba(255, 122, 47, 0.12);
-}
+.sheet-btn.active, .sheet-btn:hover { color: var(--ink); background: rgba(226, 85, 43, 0.1); }
 
-.mobile-hire-btn {
-  margin-top: 8px;
-  text-transform: none;
-  font-weight: 600;
-  color: white !important;
-  background: #ff7a2f !important;
-  border-radius: 14px !important;
-  letter-spacing: 0;
-  box-shadow: 0 4px 14px rgba(255, 122, 47, 0.35);
-}
+.sheet-hire { justify-content: center; height: 48px; margin: 8px 0 0; }
 
-.slide-enter-active,
-.slide-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.slide-enter-from,
-.slide-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
+.sheet-enter-active, .sheet-leave-active { transition: opacity 0.25s ease, transform 0.35s var(--ease); }
+.sheet-enter-from, .sheet-leave-to { opacity: 0; transform: translateY(-8px) scale(0.98); }
+.sheet-enter-from .sheet-btn { opacity: 0; transform: translateY(-6px); }
 
 @media (max-width: 768px) {
-  .desktop-nav {
-    display: none;
-  }
+  .appbar { width: calc(100% - 32px); }
+  .links, .nav-inner > .hire-btn { display: none; }
+  .burger { display: block; }
+}
 
-  .active-indicator {
-    display: none;
-  }
-
-  .mobile-menu-btn,
-  .mobile-drawer {
-    display: flex;
-  }
-
-  .mobile-drawer {
-    flex-direction: column;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .appbar, .appbar *, .sheet, .sheet * { transition-duration: 0.01ms !important; }
 }
 </style>

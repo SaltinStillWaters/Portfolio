@@ -1,7 +1,4 @@
 <template>
-  <SpeedInsights />
-  <Analytics />
-
   <v-app>
     <AppHeader />
 
@@ -25,8 +22,6 @@
 </template>
 
 <script setup lang="ts">
-  import { Analytics } from '@vercel/analytics/vue'
-  import { SpeedInsights } from '@vercel/speed-insights/vue'
   import { onMounted, onUnmounted, ref } from 'vue'
 
   const showBackToTop = ref(false)
@@ -57,20 +52,20 @@
   height: 48px;
   border-radius: 50%;
   border: none;
-  background: #ff7a2f;
+  background: var(--primary);
   color: white;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(255, 122, 47, 0.35);
+  box-shadow: 0 8px 24px rgba(226, 85, 43, 0.35);
   z-index: 90;
   transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
 }
 
 .back-to-top:hover,
 .back-to-top:focus-visible {
-  background: #e86a22;
+  background: var(--primary-dark);
   transform: translateY(-2px);
 }
 
