@@ -214,7 +214,7 @@
 
 .lb-figure img {
   max-width: min(1100px, 100%);
-  max-height: calc(100vh - 160px);
+  max-height: calc(calc(100vh / var(--page-zoom)) - 160px);
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }

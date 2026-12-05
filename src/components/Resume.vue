@@ -68,7 +68,7 @@
 }
 
 .section-header h2 {
-  font-size: clamp(28px, 5vw, 42px);
+  font-size: clamp(28px, calc(5vw / var(--page-zoom)), 42px);
   font-weight: 700;
 }
 
@@ -94,7 +94,7 @@
 .resume-preview {
   width: 100%;
   max-width: 800px;
-  height: min(1000px, 70vh);
+  height: min(1000px, calc(70vh / var(--page-zoom)));
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
@@ -138,7 +138,7 @@
   }
 
   .resume-preview {
-    height: 60vh;
+    height: calc(60vh / var(--page-zoom));
   }
 
   .resume-actions {

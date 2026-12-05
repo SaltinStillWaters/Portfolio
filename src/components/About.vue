@@ -50,7 +50,7 @@
 
 <style scoped>
 .hero {
-  min-height: 92vh;
+  min-height: calc(92vh / var(--page-zoom));
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   align-items: center;
@@ -60,7 +60,7 @@
 }
 
 .hero-title {
-  font-size: clamp(36px, 5.6vw, 62px);
+  font-size: clamp(36px, calc(5.6vw / var(--page-zoom)), 62px);
   font-weight: 800;
   line-height: 1.06;
   margin: 0;

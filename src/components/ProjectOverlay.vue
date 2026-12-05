@@ -412,8 +412,8 @@ function onClose () {
 /* CONTAINER */
 .overlay-container {
   position: relative;
-  width: min(1400px, 92vw);
-  max-height: 95vh;
+  width: min(1400px, calc(92vw / var(--page-zoom)));
+  max-height: calc(95vh / var(--page-zoom));
   display: flex;
   flex-direction: column;
 }
@@ -426,12 +426,12 @@ function onClose () {
   color: white;
   display: flex;
   flex-direction: column;
-  max-height: calc(95vh - 80px);
+  max-height: calc(calc(95vh / var(--page-zoom)) - 80px);
 }
 
 /* MEDIA */
 .media-container {
-  height: min(520px, 55vh);
+  height: min(520px, calc(55vh / var(--page-zoom)));
   width: 100%;
   background: #000;
   display: flex;
@@ -551,7 +551,7 @@ function onClose () {
 /* TABLET */
 @media (max-width: 900px) {
   .media-container {
-    height: min(360px, 42vh);
+    height: min(360px, calc(42vh / var(--page-zoom)));
   }
 
   .project-title {
@@ -562,11 +562,11 @@ function onClose () {
 /* MOBILE */
 @media (max-width: 640px) {
   .overlay-container {
-    width: 95vw;
+    width: calc(95vw / var(--page-zoom));
   }
 
   .media-container {
-    height: min(260px, 38vh);
+    height: min(260px, calc(38vh / var(--page-zoom)));
   }
 
   .project-title {

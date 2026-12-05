@@ -207,7 +207,7 @@
 }
 
 .section-header h2 {
-  font-size: clamp(32px, 5vw, 44px);
+  font-size: clamp(32px, calc(5vw / var(--page-zoom)), 44px);
   font-weight: 700;
 }
 

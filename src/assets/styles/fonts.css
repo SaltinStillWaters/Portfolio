@@ -52,7 +52,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 }
 
 .section-title {
-  font-size: clamp(30px, 4.5vw, 44px);
+  font-size: clamp(30px, calc(4.5vw / var(--page-zoom)), 44px);
   font-weight: 800;
   line-height: 1.1;
   margin: 0;
@@ -63,6 +63,15 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   color: var(--muted);
   font-size: 17px;
   max-width: 560px;
+}
+
+/* Render the site at 90% on desktop (matches the preferred 90% browser-zoom look).
+   Viewport units are divided by --page-zoom so full-height/width pieces still fill the screen. */
+:root { --page-zoom: 1; }
+
+@media (min-width: 1024px) {
+  :root { --page-zoom: 0.9; }
+  html { zoom: var(--page-zoom); }
 }
 
 .wrap {
