@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flappy Bird (OpenGL → WebAssembly)</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e1420;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
+  #hint{position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#fff8;font:13px system-ui,sans-serif;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+<div id="hint">Click / tap or press Space to flap · scroll to change time of day</div>
+<script>
+  const canvas = document.getElementById('canvas');
+  function fit(){ canvas.width = innerWidth; canvas.height = innerHeight;
+    if (window.Module && Module._fitHook) Module._fitHook(); }
+  fit(); addEventListener('resize', ()=>{ fit(); if (window.GLUT && GLUT.reshapeFunc) {} });
+  var Module = { canvas, locateFile: p => p };
+  // touch → mouse so phones can play
+  canvas.addEventListener('touchstart', e => { e.preventDefault();
+    const t = e.touches[0];
+    canvas.dispatchEvent(new MouseEvent('mousedown', {clientX:t.clientX, clientY:t.clientY, button:0}));
+    canvas.dispatchEvent(new MouseEvent('mouseup',   {clientX:t.clientX, clientY:t.clientY, button:0}));
+  }, {passive:false});
+  canvas.addEventListener('mousedown', () => canvas.focus());
+</script>
+<script src="flappybird.js"></script>
+</body>
+</html>

@@ -325,7 +325,7 @@ function onClose () {
       title: 'Flappy Bird (No Game Engine)',
       tech: ['C++', 'OpenGL', 'GLUT'],
       github: 'https://github.com/SaltinStillWaters/FlappyBird',
-      demo: '',
+      demo: '/play/flappybird/',
       slides: [
         {
           type: 'image',
@@ -377,7 +377,7 @@ function onClose () {
       title: 'Chess',
       tech: ['Java', 'Java Swing', 'MVC'],
       github: 'https://github.com/SaltinStillWaters/Chess',
-      demo: '',
+      demo: '/play/chess/',
       slides: [
         {
           type: 'image',
