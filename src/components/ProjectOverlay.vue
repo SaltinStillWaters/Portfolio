@@ -265,7 +265,7 @@ function onClose () {
     },
     {
       title: 'Math Speech-to-Text Virtual Whiteboard',
-      tech: ['Python', 'Tkinter', 'Transformers', 'SpaCy', 'Machine Learning'],
+      tech: ['Python', 'PyQt5', 'Transformers', 'SpaCy', 'Machine Learning'],
       github: 'https://github.com/SaltinStillWaters/TalkBoard',
       demo: '',
       slides: [
@@ -274,6 +274,12 @@ function onClose () {
           subtitle: 'Overview',
           description: 'A virtual whiteboard powered by the spaCy NLP pipeline and a custom Named Entity Recognition (NER) model.',
           src: '/TalkboardPoster.png',
+        },
+        {
+          type: 'video',
+          subtitle: 'Voice Demo (unmute for audio)',
+          description: 'Spoken commands are recognized and executed live: declaring an expression, differentiating it, graphing an equation, and integrating.',
+          src: '/video/talkboard/voice-demo.mp4',
         },
         {
           type: 'video',
