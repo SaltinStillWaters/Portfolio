@@ -326,6 +326,12 @@ function onClose () {
         },
         {
           type: 'video',
+          subtitle: 'Checkout',
+          description: 'A cashier counts the opening float, rings up items by barcode, takes cash payment, and gets a receipt with change due.',
+          src: '/POS-checkout.mp4',
+        },
+        {
+          type: 'video',
           subtitle: 'User Management',
           description: 'Role-based staff accounts secured with argon2 password hashing, JWT authentication, and rate limiting.',
           src: '/POS-user.mp4',
@@ -334,7 +340,7 @@ function onClose () {
           type: 'video',
           subtitle: 'Local-Network First',
           description: 'Runs entirely on the store\'s local network for a minimal attack surface, on hardware owners already have. Store owners can manage admin features from their phones.',
-          src: '/POS-inventory.mp4',
+          src: '/POS-phone.mp4',
         },
       ],
     },
