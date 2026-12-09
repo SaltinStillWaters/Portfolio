@@ -27,12 +27,13 @@
           <video
             v-else-if="currentSlide.type === 'video'"
             :key="current"
-            autoplay
+            :autoplay="!currentSlide.sound"
             class="media"
             controls
             loop
-            muted
+            :muted="!currentSlide.sound"
             playsinline
+            @loadeddata="playWithSound"
             :src="currentSlide.src"
           />
 
@@ -128,6 +129,14 @@
 </template>
 
 <script setup lang="ts">
+  // Slides marked `sound` try to play with audio; if the browser blocks it, play muted instead.
+  function playWithSound (e: Event) {
+    const v = e.target as HTMLVideoElement
+    if (!currentSlide.value.sound) return
+    v.muted = false
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}) })
+  }
+
   import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
   const props = defineProps<{
@@ -149,6 +158,7 @@
     demo: string
     slides: {
       type: 'image' | 'video' | 'pdf'
+      sound?: boolean
       subtitle: string
       description: string
       src: string
@@ -277,7 +287,8 @@ function onClose () {
         },
         {
           type: 'video',
-          subtitle: 'Voice Demo (unmute for audio)',
+          subtitle: 'Voice Demo',
+          sound: true,
           description: 'Spoken commands are recognized and executed live: declaring an expression, differentiating it, graphing an equation, and integrating.',
           src: '/video/talkboard/voice-demo.mp4',
         },
